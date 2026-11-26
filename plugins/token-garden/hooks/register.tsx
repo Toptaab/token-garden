@@ -13,6 +13,7 @@ const LIMITS_KEY = 'limits'
 const HIDDEN_KEY = 'hidden'
 // The agent-roster mod's command: the switch row's Agents button runs it.
 const ROSTER_COMMAND = 'roster'
+const THEME_COMMAND = 'terminal-look'
 const MODEL_COLOR = 'green'
 // '🌿 Making progress' is the widest label (an icon is two cells), '999.9k / 999.9k' the widest value.
 const LABEL_CELLS = 19
@@ -201,6 +202,10 @@ const setHidden = async ($: EngineInterface, isHidden: boolean) => {
 const toggleAgents = ($: EngineInterface) =>
   $.command.run({ command: ROSTER_COMMAND }).catch(() => $.ui.toast('agent-roster is not loaded'))
 
+// Rejects while terminal-look is not loaded: say so rather than fail quietly.
+const toggleTheme = ($: EngineInterface) =>
+  $.command.run({ command: THEME_COMMAND }).catch(() => $.ui.toast('terminal-look is not loaded'))
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
@@ -252,6 +257,7 @@ export const register: Register = on => {
     const switches = (
       <Box flexDirection="row" gap={2}>
         <Button key="agents" plain dimColor label="◧ Agents" onPress={() => toggleAgents($)} />
+        <Button key="theme" plain dimColor label="◐ Theme" onPress={() => toggleTheme($)} />
         <Button
           key="garden"
           plain
